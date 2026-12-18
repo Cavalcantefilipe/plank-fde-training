@@ -1,4 +1,35 @@
-# plank-fde-training
+# WorkBot
+
+Enterprise workflow platform built through Plank's AI FDE Course, using Codex.
+
+## Local development
+
+Use Node.js 24 and pnpm 12.28.0 (pinned in `package.json`).
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open `http://localhost:3000`. Run `pnpm check` before committing: ESLint with zero
+warnings, Prettier, route type generation and TypeScript, then a production build.
+Use `pnpm format` to format changes. GitHub Actions runs the same checks on every
+pull request and push to `main`.
+
+## Project conventions
+
+Routes live in `src/app`, reusable UI in `src/components`, and shared utilities in
+`src/lib`. Server Components are the default. `AGENTS.md` holds the instructions
+for Codex. Cache Components stays enabled for later course days.
+
+## Delivery workflow
+
+Create one branch per feature, run checks, open a PR, review the diff with Codex,
+and inspect the Vercel preview at desktop and phone widths. Merge with a merge
+commit once checks pass. Vercel should deploy `main` to production automatically
+after the repository is connected. Timed PRs record actual branch-to-merge duration.
+
+## Course
 
 Your project for Plank's [AI FDE Course](https://joinplank.com/ai-fde-course).
 

@@ -1,3 +1,19 @@
+# WorkBot
+
+Personal training project for Plank's AI FDE Course: an enterprise workflow
+platform built incrementally. Use Codex for implementation and code review.
+
+- Stack: Next.js App Router, strict TypeScript, Tailwind CSS, shadcn/ui, pnpm.
+- Commands: `pnpm dev`, `pnpm check`, `pnpm format`, `pnpm build`, `pnpm start`.
+- Routes belong in `src/app`, shared UI in `src/components`, utilities in `src/lib`.
+- Prefer Server Components; add `"use client"` only for browser interaction.
+- Keep Cache Components enabled. Wrap request-time UI in `Suspense` when needed.
+- Only `src/lib/config.ts` may read `process.env`; never expose credentials.
+- Keep changes small: one feature branch and pull request per feature.
+- Before merging: run `pnpm check`, review the diff, check CI and the Vercel preview
+  at desktop and phone sizes. Merge with a merge commit, preserving feature commits.
+- Record actual branch-to-merge times in timed PRs. Never invent reviews or results.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
