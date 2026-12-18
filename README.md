@@ -2,6 +2,9 @@
 
 Enterprise workflow platform built through Plank's AI FDE Course, using Codex.
 
+[Live WorkBot](https://plank-fde-training-ivory.vercel.app) ·
+[Day 1 delivery and measured PR loops](docs/day-1.md)
+
 ## Local development
 
 Use Node.js 24 and pnpm 12.28.0 (pinned in `package.json`).
