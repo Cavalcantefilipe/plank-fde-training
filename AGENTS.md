@@ -13,6 +13,8 @@ platform built incrementally. Use Codex for implementation and code review.
 - Before merging: run `pnpm check`, review the diff, check CI and the Vercel preview
   at desktop and phone sizes. Merge with a merge commit, preserving feature commits.
 - Record actual branch-to-merge times in timed PRs. Never invent reviews or results.
+- After local checks, push early and review the diff while CI and Vercel run.
+  Inspect the preview as soon as it is ready; merge only after both checks pass.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
