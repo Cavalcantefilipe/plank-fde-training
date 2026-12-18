@@ -24,6 +24,16 @@ for Codex. Cache Components stays enabled for later course days.
 
 ## Delivery workflow
 
+### Deployment configuration
+
+`src/lib/config.ts` is the only module that reads environment variables. Vercel
+provides `VERCEL_ENV` and `VERCEL_GIT_COMMIT_SHA`; the app exposes the environment
+and the first seven characters of the commit. Both fall back to `local` during
+local development. `GET /api/health` returns `{ "status": "ok", "commit": "local" }`
+locally, and the deployment commit on Vercel.
+
+### Pull requests
+
 Create one branch per feature, run checks, open a PR, review the diff with Codex,
 and inspect the Vercel preview at desktop and phone widths. Merge with a merge
 commit once checks pass. Vercel should deploy `main` to production automatically
