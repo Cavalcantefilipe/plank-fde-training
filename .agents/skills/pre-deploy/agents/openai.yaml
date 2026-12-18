@@ -1,0 +1,6 @@
+interface:
+  display_name: "WorkBot pre-deploy"
+  short_description: "Check types, tests, debug logs and environment"
+  default_prompt: "Run $pre-deploy and report the deployment gate."
+policy:
+  allow_implicit_invocation: false

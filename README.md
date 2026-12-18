@@ -4,6 +4,7 @@ Enterprise workflow platform built through Plank's AI FDE Course, using Codex.
 
 [Live WorkBot](https://plank-fde-training-ivory.vercel.app) ·
 [Day 1 delivery and measured PR loops](docs/day-1.md)
+· [Day 2 skills, reviews and hook evidence](docs/day-2.md)
 
 ## Local development
 
@@ -15,7 +16,7 @@ pnpm dev
 ```
 
 Open `http://localhost:3000`. Run `pnpm check` before committing: ESLint with zero
-warnings, Prettier, route type generation and TypeScript, then a production build.
+warnings, Prettier, route type generation and TypeScript, Vitest, then a production build.
 Use `pnpm format` to format changes. GitHub Actions runs the same checks on every
 pull request and push to `main`.
 
@@ -29,11 +30,25 @@ for Codex. Cache Components stays enabled for later course days.
 
 ### Deployment configuration
 
-`src/lib/config.ts` is the only module that reads environment variables. Vercel
+`src/lib/config.ts` is the only application module that reads environment variables. Vercel
 provides `VERCEL_ENV` and `VERCEL_GIT_COMMIT_SHA`; the app exposes the environment
 and the first seven characters of the commit. Both fall back to `local` during
 local development. `GET /api/health` returns `{ "status": "ok", "commit": "local" }`
 locally, and the deployment commit on Vercel.
+
+### Codex routines
+
+Repository skills: `$component <Name>`, `$api-route <name> [methods]`,
+`$pre-deploy`, and `$pr-review [number]`. They live in `.agents/skills`;
+the review trio lives in `.codex/agents`. `pnpm pre-deploy` checks types,
+tests, source debug logs and required environment names without exposing values.
+Install ripgrep (`rg`) to run the source scan. No environment variables are
+required for the current app; `.env.example` documents this.
+
+The `.codex/hooks.json` PostToolUse hook formats `apply_patch` edits. Review and
+trust it in Codex CLI `/hooks`, then open a fresh session if needed. Other editors
+can use `pnpm format`; CI always checks formatting. See the Day 2 report for
+the completed demos, review findings and live hook test.
 
 ### Pull requests
 

@@ -1,0 +1,18 @@
+{
+  "description": "Format files edited with apply_patch using the project's Prettier.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/format-edits.mjs\"",
+            "timeout": 15,
+            "statusMessage": "Formatting edited files with Prettier"
+          }
+        ]
+      }
+    ]
+  }
+}
