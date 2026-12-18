@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, Settings2 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +12,12 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { config } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "Configurações",
+  description: "Confira o ambiente e a versão publicada do WorkBot.",
+  robots: { index: false, follow: true },
+};
 
 export default function SettingsPage() {
   const { environment, commit } = config;
